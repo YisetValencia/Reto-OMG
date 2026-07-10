@@ -1,0 +1,35 @@
+<!-- app.html -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="#">Vacation App</a>
+    <div *ngIf="activeEmpleado" class="text-white">
+      {{ activeEmpleado.nombre }}
+      <button class="btn btn-sm btn-light ms-2" (click)="logout()">Cambiar usuario</button>
+    </div>
+  </div>
+</nav>
+
+<section class="py-5 bg-white" *ngIf="!activeEmpleado">
+  <div class="container text-center">
+    <h1 class="display-4 fw-bold">Sistema de Gestión de Vacaciones</h1>
+    <p class="lead text-secondary mt-3">
+      Administra solicitudes, consulta el estado y lleva el control de vacaciones.
+    </p>
+  </div>
+</section>
+
+<div class="container py-5">
+  <app-selector-rol *ngIf="!activeEmpleado" (selected)="onSelected($event)"></app-selector-rol>
+
+  <ng-container *ngIf="activeEmpleado">
+    <app-vista-empleado *ngIf="activeEmpleado.rol === 'empleado'" [empleado]="activeEmpleado"></app-vista-empleado>
+    <app-vista-jefe *ngIf="activeEmpleado.rol === 'jefe'" [empleado]="activeEmpleado"></app-vista-jefe>
+    <app-vista-rrhh *ngIf="activeEmpleado.rol === 'rrhh'" [empleado]="activeEmpleado"></app-vista-rrhh>
+  </ng-container>
+</div>
+
+<footer class="bg-dark text-white py-3">
+  <div class="container text-center">
+    <small>© 2026 Vacation App | Todos los derechos reservados.</small>
+  </div>
+</footer>

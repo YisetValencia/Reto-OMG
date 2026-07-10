@@ -1,0 +1,91 @@
+# ==========================
+# Python
+# ==========================
+
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Entornos virtuales
+venv/
+.venv/
+env/
+ENV/
+
+# Variables de entorno
+.env
+
+# Base de datos SQLite
+*.db
+*.sqlite3
+
+# Archivos de logs
+*.log
+
+# Pytest
+.pytest_cache/
+
+# MyPy
+.mypy_cache/
+
+# Ruff
+.ruff_cache/
+
+# Cobertura
+.coverage
+htmlcov/
+
+# ==========================
+# FastAPI
+# ==========================
+
+instance/
+
+# ==========================
+# Alembic
+# ==========================
+
+# Ignorar únicamente archivos temporales
+alembic/__pycache__/
+
+# ==========================
+# VS Code
+# ==========================
+
+.vscode/
+
+# ==========================
+# PyCharm
+# ==========================
+
+.idea/
+
+# ==========================
+# Sistema Operativo
+# ==========================
+
+.DS_Store
+Thumbs.db
+
+# ==========================
+# Angular
+# ==========================
+
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+frontend/.cache/
+
+# npm
+frontend/npm-debug.log*
+frontend/yarn-error.log*
+frontend/pnpm-debug.log*
+
+# ==========================
+# Archivos temporales
+# ==========================
+
+*.tmp
+*.bak
+*.swp
+*.swo
